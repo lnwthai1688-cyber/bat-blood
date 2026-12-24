@@ -1,0 +1,5 @@
+Package {
+    name: "bat_blood"
+    version: "0.1.0"
+    entry: "bat_blood.main"
+}

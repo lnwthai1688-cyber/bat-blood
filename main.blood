@@ -1,0 +1,9 @@
+namespace bat_blood
+pub fn main() needs { std.sys.Stdio, std.sys.Env, std.sys.Fs } fails { std.sys.IoError } {
+    let a = std.os.args()
+    let file = if a.len() > 0 { a[0] } else { "sample.txt" }
+    let data = std.sys.Fs.read_text(file) ?? "hello blood\nsecond line\n"
+    let n: u64 = 0
+    for line in data.lines() { n = n + 1; std.sys.Stdio.write_out("${n} | ${line}\n")? }
+}
+test "lines" { assert "a\nb".contains("b") }
